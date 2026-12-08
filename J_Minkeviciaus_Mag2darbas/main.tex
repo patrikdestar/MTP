@@ -1,0 +1,360 @@
+
+\documentclass[12pt]{revtex4-2}
+
+% --- Fonts and math -
+% amsmath/amsthm must come before newtxmath; newtxmath already provides the amssymb symbols
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+% \usepackage[scaled]{helvet}
+% \renewcommand{\familydefault}{\sfdefault}
+
+% --- Core packages ---
+\usepackage{graphicx}
+\usepackage{subcaption}
+% \usepackage[a4paper, total={7in,10in}]{geometry}
+\usepackage[
+a4paper,
+top=2cm,
+bottom=2cm,
+left=2cm,
+right=2cm
+]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[lithuanian]{babel}
+\usepackage{ragged2e}
+\usepackage{setspace}
+\usepackage{titlesec}
+% revtex4-2 does not define \if@restonecol, which tocloft expects
+\makeatletter\newif\if@restonecol\makeatother
+\usepackage{tocloft}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor} % needed by \LD
+\graphicspath{ {./images/} }
+
+
+% --- Layout tweaks ---
+\linespread{0.9}
+\setlength{\parskip}{2pt}
+\setlist{itemsep=0pt,parsep=0pt,topsep=0pt}
+\justifying
+
+% enumerate space adjustment
+\setlist{itemsep=0pt, parsep=0pt, topsep=0pt, partopsep=0pt}
+\setlength{\parskip}{2pt}
+
+% --- Section numbering depth ---
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+
+% --- Section formatting (MATCHING REFERENCE TEMPLATE) ---
+\titleformat{\section}
+  {\normalfont\LARGE\bfseries}{\thesection}{1em}{}
+
+\titleformat{\subsection}
+  {\normalfont\Large\bfseries}{\thesubsection}{1em}{}
+
+\titleformat{\subsubsection}
+  {\normalfont\large\bfseries}{\thesubsubsection}{1em}{}
+
+\titleformat{\subsubsubsection}
+  {\normalfont\large\bfseries}{\thesubsubsubsection}{1em}{}
+
+\titlespacing*{\section}{0pt}{1.5ex}{0.7ex}
+\titlespacing*{\subsection}{0pt}{1.5ex}{0.7ex}
+\titlespacing*{\subsubsection}{0pt}{1.5ex}{0.7ex}
+
+% --- Subsubsubsection support ---
+\titleclass{\subsubsubsection}{straight}[\subsubsection]
+\newcounter{subsubsubsection}[subsubsection]
+\renewcommand{\thesubsubsubsection}{\thesubsubsection.\arabic{subsubsubsection}}
+
+\makeatletter
+\def\subsubsubsection{%
+  \@startsection{subsubsubsection}{4}{\z@}%
+  {-1.5ex\@plus -0.2ex}%
+  {0.7ex}%
+  {\normalfont\large\bfseries}}
+\makeatother
+
+\makeatletter
+\newcommand*\l@subsubsubsection{\@dottedtocline{4}{6.0em}{3.5em}}
+\makeatother
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+
+% --- Force Arabic numbering at all section levels ---
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\renewcommand{\thesubsubsubsection}{\thesubsubsection.\arabic{subsubsubsection}}
+
+% --- TOC styling ---
+\renewcommand{\cftsecfont}{\bfseries}
+\renewcommand{\cftsecpagefont}{\bfseries}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftdotsep}{0.2}
+
+% --- Captions ---
+\usepackage[labelfont=bf,labelsep=none]{caption}
+\DeclareCaptionLabelFormat{captionRightLabel}{#2 #1 }
+
+\captionsetup[figure]{format=plain,labelformat=captionRightLabel,name=Pav.}
+\captionsetup[table]{format=plain,labelformat=captionRightLabel,name=Lentelė}
+
+% --- Bibliography ---
+\bibliographystyle{apsrev4-2}
+
+\makeatletter
+\def\@biblabel#1{#1.}
+\renewenvironment{thebibliography}[1]{%
+  \section*{\refname}
+  \list{\@biblabel{\@arabic\c@enumiv}}{%
+    \leftmargin=1.5em
+    \itemindent=0em
+    \labelsep=0.5em
+    \itemsep=0pt
+    \parsep=0pt
+    \usecounter{enumiv}}
+  \sloppy
+}{\endlist}
+\makeatother
+\newcommand{\LD}[1]{{\color{blue}{LD: #1}}}
+% ==========================================================
+\begin{document}
+
+% -------- TITLE PAGE (MATCHING REFERENCE STYLE) --------
+\thispagestyle{empty}
+\centering
+\large{Vilniaus Universitetas\\
+Fizikos fakultetas\\
+Cheminės fizikos institutas
+}
+
+\vspace{4cm}
+Justinas Minkevičius\\
+\vspace{0.5cm}
+\large{\textbf{CHEMINIŲ MAINŲ DINAMIKOS IR PHIP-X EFEKTYVUMO BMR TYRIMAS DVIEJŲ KOMPONENTŲ SISTEMOJE}}\\
+\vspace{1cm}
+\large{MAGISTRANTŪROS STUDIJŲ MOKSLO TIRIAMOSIOS PRAKTIKOS ATASKAITA}\\
+\vspace{1cm}
+Cheminės fizikos studijų programa \\
+\vspace{5cm}
+
+\begin{tabular*}{0.9\textwidth}{@{}p{8cm}@{\extracolsep{\fill}}l@{}}
+Studentas & Justinas Minkevičius \\[0.5cm]
+Darbo vadovas & Dr. Laurynas Dagys \\[0.5cm]
+Instituto direktorius & Prof. Dr. Darius Abramavičius \\
+\end{tabular*}
+
+\vfill
+Vilnius 2026
+
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{0}
+
+% -------- TABLE OF CONTENTS --------
+\addtocontents{toc}{\protect\setcounter{tocdepth}{-1}}
+\begin{center}
+\subsection*{Turinys\hspace*{\fill}}
+\end{center}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{4}}
+\renewcommand{\contentsname}{}
+\tableofcontents
+\onehalfspacing
+
+\section{Užduotys}
+\begin{itemize}
+    \item Parašyti normalų įvadą (chemą kaip turi atrodyti papaišęs Vytautas tai susirasti kai rašsiu)
+    \item Perrašyti teoriją kad būtų labiau nuoseklu
+    \item padaryti normalu eksperimenta
+\end{itemize}
+
+\justifying
+\newpage
+\section*{Įvadas}
+\addcontentsline{toc}{section}{Įvadas}
+ 
+Branduolių magnetinio rezonanso (BMR) spektroskopija yra vienas iš universaliausių analitinių metodų, plačiai taikomas chemijoje ir biochemijoje dėl savo nedestrukcinio ir neinvazinio pobūdžio bei minimalių mėginio paruošimo reikalavimų. Metodas vertinamas dėl gebėjimo aukšta skyra tirti chemines aplinkas, molekulines konformacijas ir tarpmolekulines sąveikas, taip pat suteikti išsamią informaciją apie molekulinę struktūrą, ryšius ir dinamiką atominiame lygmenyje \cite{Marion2013}. Spektroskopijos veikimo principas pagrįstas branduolių sąveika su išoriniu magnetiniu lauku ir jų energijos lygmenų kvantizacija. Sugertis vyksta, kai radijo dažnio spinduliuotė sužadina perėjimus tarp sukinių būsenų, o stebimas signalas priklauso nuo branduolių cheminės aplinkos ir ekranavimo efekto.
+
+
+
+\section{Teorija}
+
+\subsection{Branduolių magnetinis rezonansas}
+\subsubsection{Veikimo principas}
+Sukinys $I$ ir \textit{sukininis judesio kiekio momentas} $\hat{I}$ yra kvantinėms dalelėms būdinga savybė. Dalelės su sukiniu pilnojo judesio kiekio momento operatoriaus tikrinės vertės gali įgyti kvantuotas vertes $\sqrt{I(I+1)}\,\hbar$. Sukinys $I$ turi $(2I+1)$ būsenų, kurias žymi magnetinis kvantinis skaičius $m$. Be išorinio magnetinio lauko lygmenys yra išsigimę. Branduoliai turintys sukinį taip pat turi ir magnetinį dipolinį momentą
+\begin{equation}
+    \mathbf{\hat{\mu}}=\gamma \mathbf{\hat{I}}
+\end{equation}
+čia proporcingumo konstanta $\gamma$ (rad s$^{-1}$T$^{-1}$) atomų branduoliams yra vadinama giromagnetiniu santykiu.
+
+Branduolio magnetinis dipolinis momentas sąveikauja su išoriniu magnetiniu lauku $\mathbf{B}$, sąveikos energija aprašoma skaliarine sandauga
+\begin{equation}
+    \mathcal{\hat{H}} = -\mathbf{\hat{\mu}} \cdot \mathbf{B}
+\end{equation}
+čia magnetinis dipolinis momentas yra operatorius, o magnetinis laukas yra vektorius. Šios sąveikos pasekoje lygmenų išsigimimas dingsta -- Zėmano efektas, kurio pavyzdys yra pateiktas Pav.~\ref{fig:zeeman}. Zėmano lygmenų skirtumas $^1$H branduoliui yra daug kartų didesnis, nei $^{15}$N dėl giromagnetinio santykio $\gamma$ skirtumo.
+
+\begin{figure}[htbp]     % 'htbp' = placement preference
+    \centering
+    \includegraphics[width=0.6\textwidth]{zeeman.png}  % replace with your image name
+    \caption{Zėmano pagrindinių lygmenų skylimas $^1$H, $^{15}$N, $^{27}$Al branduoliams \cite{Levitt2008}.}
+    \label{fig:zeeman}
+\end{figure}
+
+Magnetiniame lauke magnetiniai dipoliai precesuoja aplink magnetinio lauko krypties ašį \textit{Larmoro} dažniu $\omega_0$
+\begin{equation}
+    \omega_0 = -\gamma B_0
+\end{equation}
+čia $B_0$ yra magnetinis laukas dalelės vietoje.
+
+Nuo laiko priklausomos lauko fliuktuacijos lemia relaksacijos mechanizmus šiluminėje pusiausvyroje dėl kurių Zėmano lygmenų populiacijos pasiskirsto pagal Boltsmano dėsnį. Dėl to susidaro nedidelis makroskopinis magnetinis momentas, orientuotas išorinio magnetinio lauko kryptimi -- vadinamasis \textit{išilginis magnetinis momentas}.
+
+Įjungus išorinį magnetinį lauką makroskopinis įmagnetėjimas palei $z$ ašį nusistovi pagal formulę
+\begin{equation}
+    M_z^{\mathrm{nuc}}(t) = M_{\rm eq}^{\mathrm{nuc}}(1-\exp \{-(t-t_{\mathrm{on}})/T_1\})
+\end{equation}
+čia $M_{\rm eq}^{\mathrm{nuc}}$ yra maksimalus įmagnetėjimas nusistovėjus pusiausvyrai, $t \geq t_{\mathrm{on}}$, $t_{\mathrm{on}}$ - magnetinio lauko įjungimo laikas, o $T_1$ yra žinomas kaip išilginės \textit{relaksacijos laiko konstanta}. 
+
+Paprastai išilginis įmagnetėjimas nėra tiesiogiai matuojamas kadangi jo dydis yra apie keturiomis eilėmis mažesnis nei tipinis bandinio diamagnetizmas asocijuojamas su elektronais, dėl ko eksperimentiniai išilginio įmagnetėjimo tyrimai yra nepraktiški. BMR spektroskopijoje yra matuojamas branduolio sukinio \textit{skersinis įmagnetėjimas} -- įmagnetėjimo komponentė statmena magnetiniam laukui. 
+
+Paprasčiausia impulsų seka Pav. \ref{fig:simpleseq} yra sudaryta iš trijų etapų: 
+
+\begin{enumerate}
+    \item šiluminės pusiausvyros nusistovėjimas magnetiniame lauke;
+    \item makroskopinio įmagnetėjimo pasukimas naudojant radijo dažnio impulsą;
+    \item silpno radijo dažnio signalo, kurį skleidžia precesuojantys branduoliai, detektavimas ir stiprinimas.
+\end{enumerate}
+
+Kad būtų galima matuoti skersinį įmagnetėjimą, reikia bandinio makroskopinį įmagnetėjimą pasukti iš pusiausvyros palei $z$ ašį. Tai galima atlikti naudojant $\pi/2$ radijo dažnio impulsą pavyzdžiui palei $x$ ašį. Šis impulsas nukreipia pilną bandinio branduolių sukinių įmagnetėjimą palei $-y$ ašį kaip pavaizduota Pav. \ref{fig:moment}.
+
+\begin{figure}[htbp]     % 'htbp' = placement preference
+    \centering
+    \includegraphics[width=0.8\textwidth]{moment.png}  % replace with your image name
+    \caption{Poliarizacijos pasiskirstymas po impulso \cite{Levitt2008}.}
+    \label{fig:moment}
+\end{figure}
+
+Skersinis įmagnetėjimas nyksta nes neįmanoma išlaikyti visų branduolių precesijas sinchronizuotas. $T_2$ yra \textit{skersinio įmagnetėjimo relaksacijos laiko konstanta}. Taip pat dažnai yra naudojamas atvirkštinis dydis -- \textit{relaksacijos sparta} $R_2=1/T_2$.
+
+Mažoms molekulėms skysčiuose, $T_2$ tipiškai yra tos pačios eilės dydis kaip ir $T_1$ -- kelios sekundės ar minutės. Kita vertus didelėms molekulėms skysčiuose ar kieto kūno bandiniams skersinės relaksacijos laiko konstanta $T_2$ trumpėja ir gali būti milisekundžių eilės.
+
+Magnetinių branduolių sukiniai yra detektuojami per jų \textit{laisvajį indukcijos nykimą} arba geriau žinomą kaip \textit{FID} (\textit{angl. free induction decay}).
+\begin{figure}[htbp]     % 'htbp' = placement preference
+    \centering
+    \includegraphics[width=0.6\textwidth]{simpleseq.png}  % replace with your image name
+    \caption{Impulsų seka susidedanti iš vieno $90^\circ$ impulso \cite{Levitt2008}.}
+    \label{fig:simpleseq}
+\end{figure}
+Kadangi branduoliai precesuoja Larmoro dažniu -- makroskopinis įmagnetėjimas taip pat. FID gaunamas iš skersinio įmagnetėjimo komponenčių aprašomų formulėmis
+
+\begin{equation}
+    \begin{aligned}
+        M_y^{\text{nuc}} &= -M_{\rm eq}^{\text{nuc}}  \cos(\omega_0 t) \exp\left(-\frac{t}{T_2}\right) \\
+        M_x^{\text{nuc}} &= M_{\rm eq}^{\text{nuc}}  \sin(\omega_0 t) \exp\left(-\frac{t}{T_2}\right)
+    \end{aligned}
+    \label{eq:2.7}  
+\end{equation}
+
+
+
+
+\begin{figure}[htbp]     % 'htbp' = placement preference
+    \centering
+    \includegraphics[width=0.7\textwidth]{spektras.png}  % replace with your image name
+    \caption{Spektras atvaizduotas dažnio skalėje hercais \cite{Levitt2008}.}
+    \label{fig:spektras}
+\end{figure}
+
+Praktikoje gautas FID yra analizuojamas naudojant skaitinę operaciją vadinamą \textit{Furjė transformacija}, kuri sugeneruoja funkciją
+\begin{equation}
+    S(\omega)=\frac{R_2}{R_2^2 + (\omega - \omega_0)^2}
+\end{equation}
+vadinamą \textit{sugerties Lorenco profiliu}. Juostos plotis yra baigtinis ir priklauso atvirkščiai nuo $T_2$ -- kuo greičiau relaksuoja, tuo platesnė juosta (žr. Pav. \ref{fig:spektras}) \cite{Levitt2008}.
+
+\subsubsection{Cheminis poslinkis}
+
+Valentiniai ir cheminiuose ryšiuose dalyvaujantys elektronai iš dalies ekranuoja išorinį magnetinį lauką, todėl branduolį veikiantis efektyvusis magnetinis laukas šiek tiek skiriasi nuo išorinio lauko
+\begin{equation}
+    B_{\text{loc}} = (1-\sigma)B_0,
+\end{equation}
+čia $\sigma$ yra ekranavimo konstanta.
+Branduolio Larmoro dažnis priklauso nuo jį veikiančio efekyvaus magnetinio lauko stiprio
+\begin{equation}
+    \omega_{(0))} = -\gamma B_{\text{loc}}
+\end{equation}
+dėl ko skirtingose cheminėse aplinkose esantys branduoliai rezonuoja šiek tiek skirtingais dažniais. Praktikoje naudojamas normalizuotas, nuo išorinio magnetinio lauko stiprio nepriklausantis dydis – \textit{cheminis poslinkis}
+\begin{equation}
+    \delta = \frac{\omega_{(0)}-\omega_{0,\mathrm{TMS}}}{\omega_{0,\mathrm{TMS}}}\times 10^{-6}
+\end{equation}
+čia $\omega_{0,\text{TMS}}$ yra Larmoro dažnis tam pačiam izotopui etaloniniame bandinyje tame pačiame magnetiniame lauke. Etaloniniai bandiniai, pagal apibrėžimą, turi cheminį poslinkį $\delta = 0$. Cheminis poslinkis yra matuojamas milijoninėmis dalimis (\textit{angl. parts per million}) ppm. 
+
+\subsubsection{Sukinio-sukinio sąveika}
+
+Kalbant apie sukinio-sukinio sąveiką yra svarbu atskirti tiriamosios medžiagos būseną. Skysčiuose molekulių mobilumas yra didelis, joms būdingas transliacinis judėjimas ir rotacinis judėjimas. \textit{Transliacinis molekulių judėjimas} reiškia, kad molekulės ar atomai prasilenkia vienas pro kitą ganėtinai laisvai ir gali nukeliauti nemažą atstumą per trumpą laiką. \textit{Rotacinis molekulinis judėjimas} reiškia, kad individualios molekulės sukasi aplink savo masės centrus nenuspėjamai. Abu šie mobilumo tipai suvidurkina daugelio branduolių sukinių sąveikas taip supaprastindami branduolių sukinių elgesį. Skysčiai, kuriuose transliacinis ir rotacinis judėjimai į visas puses yra vienodi -- \textit{izotropiniai}.
+
+Yra du skirtingi sukinio-sukinio sąveikos veikimo mechanizmai:
+Stiprioji, tiesioginė dipolio-dipolio sąveika. Sukiniai vienas kitą veikia savo kūriamais magnetiniais laukais tiesiogiai į sąveiką neitraukiant elektronų (dėl to ji vadinama tiesiogine). Tarpmolekulinė dipolio-dipolio sąveika izotropiniuose skysčiuose yra nestebima.
+
+Silpnoji, netiesioginė dipolio-dipolio sąveika arba \textit{J-sąveika}. Sukiniai vienas kitą veikia per chemines jungtis, kaip elektronų debesis ar vandenilinius ryšius (dėl to ji vadinama netiesiogine). Tai lemia, kad J-sąveika pagrinde veikia molekulių viduje ir dėl to yra matoma izotropiniuose skysčiuose.
+
+Teigiant, kad izotropiniuose skysčiuose išgyvena tik sąveikos molekulės viduje, įsivedamas sistemos Hamiltonianas
+\begin{equation}
+    \mathcal{\hat{H}} = \mathcal{\hat{H}}^0 + \mathcal{\hat{H}}_{\text{RF}}
+\end{equation}
+čia $\mathcal{\hat{H}}_{\text{RF}}$ reprezentuoja sąveiką su radijo dažnio lauku (pavyzdžiui implusu $\pi /2$), o $\mathcal{\hat{H}}^0$ visas kitas reikšmingas sąveikas molekulės viduje įskaitant J-sąveiką
+\begin{equation}
+\mathcal{H}^{0} = \sum_j \omega_j^{0}\hat{I}_{jz} + \sum_{j<k} 2\pi J_{jk}\hat{\mathbf{I}}_j \cdot \hat{\mathbf{I}}_k
+\end{equation}
+
+čia $j$ - sukinio skaičius, $k$ - antro sukinio skaičius, $\hat{I}_{jz}$ - $j$ sukinio operatorius $z$ kryptimi, $\hat{\mathbf{I}}_j = \hat{I}_{jx}\mathbf{e}_x + \hat{I}_{jy}\mathbf{e}_y + \hat{I}_{jz}\mathbf{e}_z $, J-sąveika $J_{jk}$ ir taip pat svarbus dydis - izotropinis Larmoro dažnis
+\begin{equation}
+    \omega_j^{0} = -\gamma B^0(1 + \delta^{iso}_j)
+\end{equation}
+čia $\delta^{iso}_j$ - izotropinis cheminis poslinkis.
+
+Sistema su daugeliu sąveikaujančių sukinių yra laikoma silpnai sąveikaujanti jeigu yra tenkinama nelygybė
+\begin{equation}
+    \left| \omega^0_j-\omega^0_k\right|\gg \left|\pi J_{jk}\right|
+\end{equation}
+
+tokiu atveju naudojama supaprastinta Hamiltoniano forma
+\begin{equation}
+\mathcal{H}^{0}_{\text{weak}} = \sum_j \omega_j^{0}\hat{I}_{jz} + \sum_{j<k} 2\pi J_{jk}\hat{I}_{jz} \hat{I}_{kz}
+\end{equation}
+
+
+
+
+\subsection{Chemija}
+
+\section{Metodika}
+
+\subsection{Bandinys}
+
+
+\subsection{Duomenų analizė}
+
+
+
+\section{Rezultatai}
+
+
+
+\section*{Išvados}
+\addcontentsline{toc}{section}{Išvados}
+
+
+
+\newpage
+\renewcommand{\refname}{Literatūra}
+\phantomsection
+\addcontentsline{toc}{section}{Literatūra}
+\bibliography{citatos}
+
+% \subsection*{Priedai}
+% \addcontentsline{toc}{subsection}{Priedai}
+
+\end{document}

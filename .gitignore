@@ -1,0 +1,18 @@
+# Reference articles (copyrighted, not redistributable)
+*.pdf
+
+# Backups
+*.bak
+
+# LaTeX build output
+build/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.synctex.gz
+*Notes.bib

@@ -1,0 +1,15 @@
+{
+  // Overleaf-like behaviour: rebuild on every save, PDF in a tab next to the source
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.latex.recipe.default": "latexmk",
+  // keep .aux/.log/.bbl clutter out of the project folder
+  "latex-workshop.latex.outDir": "%DIR%/build",
+  "latex-workshop.latex.autoClean.run": "never",
+  // Ctrl+click in the PDF jumps to the source line (SyncTeX)
+  "latex-workshop.view.pdf.internal.synctex.keybinding": "ctrl-click",
+  "latex-workshop.message.warning.show": false,
+  "[latex]": {
+    "editor.wordWrap": "on"
+  }
+}

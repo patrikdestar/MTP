@@ -1,0 +1,659 @@
+
+\documentclass[12pt]{revtex4-2}
+
+% --- Fonts and math -
+% amsmath/amsthm must come before newtxmath; newtxmath already provides the amssymb symbols
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+% \usepackage[scaled]{helvet}
+% \renewcommand{\familydefault}{\sfdefault}
+
+% --- Core packages ---
+\usepackage{graphicx}
+\usepackage{subcaption}
+% \usepackage[a4paper, total={7in,10in}]{geometry}
+\usepackage[
+a4paper,
+top=2cm,
+bottom=2cm,
+left=2cm,
+right=2cm
+]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[lithuanian]{babel}
+\usepackage{ragged2e}
+\usepackage{setspace}
+\usepackage{titlesec}
+% revtex4-2 does not define \if@restonecol, which tocloft expects
+\makeatletter\newif\if@restonecol\makeatother
+\usepackage{tocloft}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor} % needed by \LD
+\usepackage{chemfig}
+\graphicspath{ {./images/} }
+
+
+% --- Layout tweaks ---
+\linespread{0.9}
+\setlength{\parskip}{2pt}
+\setlist{itemsep=0pt,parsep=0pt,topsep=0pt}
+\justifying
+
+% enumerate space adjustment
+\setlist{itemsep=0pt, parsep=0pt, topsep=0pt, partopsep=0pt}
+\setlength{\parskip}{2pt}
+
+% --- Section numbering depth ---
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+
+% --- Section formatting (MATCHING REFERENCE TEMPLATE) ---
+\titleformat{\section}
+  {\normalfont\LARGE\bfseries}{\thesection}{1em}{}
+
+\titleformat{\subsection}
+  {\normalfont\Large\bfseries}{\thesubsection}{1em}{}
+
+\titleformat{\subsubsection}
+  {\normalfont\large\bfseries}{\thesubsubsection}{1em}{}
+
+\titleformat{\subsubsubsection}
+  {\normalfont\large\bfseries}{\thesubsubsubsection}{1em}{}
+
+\titlespacing*{\section}{0pt}{1.5ex}{0.7ex}
+\titlespacing*{\subsection}{0pt}{1.5ex}{0.7ex}
+\titlespacing*{\subsubsection}{0pt}{1.5ex}{0.7ex}
+
+% --- Subsubsubsection support ---
+\titleclass{\subsubsubsection}{straight}[\subsubsection]
+\newcounter{subsubsubsection}[subsubsection]
+\renewcommand{\thesubsubsubsection}{\thesubsubsection.\arabic{subsubsubsection}}
+
+\makeatletter
+\def\subsubsubsection{%
+  \@startsection{subsubsubsection}{4}{\z@}%
+  {-1.5ex\@plus -0.2ex}%
+  {0.7ex}%
+  {\normalfont\large\bfseries}}
+\makeatother
+
+\makeatletter
+\newcommand*\l@subsubsubsection{\@dottedtocline{4}{6.0em}{3.5em}}
+\makeatother
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+
+% --- Force Arabic numbering at all section levels ---
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\renewcommand{\thesubsubsubsection}{\thesubsubsection.\arabic{subsubsubsection}}
+% revtex4-2 prefixes \ref labels with the parent number; the \the... macros above already include it
+\makeatletter
+\renewcommand{\p@subsection}{}
+\renewcommand{\p@subsubsection}{}
+\renewcommand{\p@subsubsubsection}{}
+\makeatother
+
+% --- TOC styling ---
+\renewcommand{\cftsecfont}{\bfseries}
+\renewcommand{\cftsecpagefont}{\bfseries}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftdotsep}{0.2}
+
+% --- Captions ---
+\usepackage[labelfont=bf,labelsep=none]{caption}
+\DeclareCaptionLabelFormat{captionRightLabel}{#2 #1 }
+
+\captionsetup[figure]{format=plain,labelformat=captionRightLabel,name=Pav.}
+\captionsetup[table]{format=plain,labelformat=captionRightLabel,name=Lentelė}
+
+% --- Bibliography ---
+\bibliographystyle{apsrev4-2}
+
+\makeatletter
+\def\@biblabel#1{#1.}
+\renewenvironment{thebibliography}[1]{%
+  \section*{\refname}
+  \list{\@biblabel{\@arabic\c@enumiv}}{%
+    \leftmargin=1.5em
+    \itemindent=0em
+    \labelsep=0.5em
+    \itemsep=0pt
+    \parsep=0pt
+    \usecounter{enumiv}}
+  \sloppy
+}{\endlist}
+\makeatother
+\newcommand{\LD}[1]{{\color{blue}{LD: #1}}}
+\newcommand{\TODO}[1]{{\color{red}[TODO: #1]}}
+% ==========================================================
+\begin{document}
+
+% -------- TITLE PAGE (MATCHING REFERENCE STYLE) --------
+\thispagestyle{empty}
+\centering
+\large{Vilniaus Universitetas\\
+Fizikos fakultetas\\
+Cheminės fizikos institutas
+}
+
+\vspace{4cm}
+Justinas Minkevičius\\
+\vspace{0.5cm}
+\large{\textbf{CHEMINIŲ MAINŲ DINAMIKOS IR PHIP-X EFEKTYVUMO BMR TYRIMAS DVIEJŲ KOMPONENTŲ SISTEMOJE}}\\
+\vspace{1cm}
+\large{MAGISTRANTŪROS STUDIJŲ MOKSLO TIRIAMOSIOS PRAKTIKOS ATASKAITA}\\
+\vspace{1cm}
+Cheminės fizikos studijų programa \\
+\vspace{5cm}
+
+\begin{tabular*}{0.9\textwidth}{@{}p{8cm}@{\extracolsep{\fill}}l@{}}
+Studentas & Justinas Minkevičius \\[0.5cm]
+Darbo vadovas & Dr. Laurynas Dagys \\[0.5cm]
+Instituto direktorius & Prof. Dr. Darius Abramavičius \\
+\end{tabular*}
+
+\vfill
+Vilnius 2026
+
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{0}
+
+% -------- TABLE OF CONTENTS --------
+\addtocontents{toc}{\protect\setcounter{tocdepth}{-1}}
+\begin{center}
+\subsection*{Turinys\hspace*{\fill}}
+\end{center}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{4}}
+\renewcommand{\contentsname}{}
+\tableofcontents
+\onehalfspacing
+
+\section{Užduotys}
+\begin{itemize}
+    \item Parašyti normalų įvadą (chemą kaip turi atrodyti papaišęs Vytautas tai susirasti kai rašsiu)
+    \item Perrašyti teoriją kad būtų labiau nuoseklu
+    \item padaryti normalu eksperimenta
+\end{itemize}
+
+\justifying
+\newpage
+\section*{Įvadas}
+\addcontentsline{toc}{section}{Įvadas}
+ 
+Branduolių magnetinio rezonanso (BMR) spektroskopija yra vienas iš universaliausių analitinių metodų, plačiai taikomas chemijoje ir biochemijoje dėl savo nedestrukcinio ir neinvazinio pobūdžio bei minimalių mėginio paruošimo reikalavimų. Metodas vertinamas dėl gebėjimo aukšta skyra tirti chemines aplinkas, molekulines konformacijas ir tarpmolekulines sąveikas, taip pat suteikti išsamią informaciją apie molekulinę struktūrą, ryšius ir dinamiką atominiame lygmenyje \cite{Marion2013}. Spektroskopijos veikimo principas pagrįstas branduolių sąveika su išoriniu magnetiniu lauku ir jų energijos lygmenų kvantizacija. Sugertis vyksta, kai radijo dažnio spinduliuotė sužadina perėjimus tarp sukinių būsenų, o stebimas signalas priklauso nuo branduolių cheminės aplinkos ir ekranavimo efekto.
+
+Pagrindinis BMR trūkumas -- mažas jautris. Kambario temperatūroje net stipriausiuose magnetuose branduolių sukinių poliarizacija siekia tik $10^{-5}$--$10^{-4}$ eilės dydį, todėl BMR signalas yra silpnas ir reikalauja didelių koncentracijų arba ilgo signalo kaupimo. Šią problemą sprendžia \textit{hiperpoliarizacijos} metodai, kuriais sukinių poliarizacija laikinai padidinama keliomis eilėmis virš pusiausvyrinės. Vienas iš jų -- parahidrogeno indukuota poliarizacija (PHIP), kurios metu parahidrogeno sukinių tvarka cheminės reakcijos būdu perkeliama į tiriamąją molekulę \cite{Bowers1987, Gloggler2013}. Klasikinis PHIP reikalauja, kad tiriamoji molekulė turėtų nesočiąją jungtį, todėl daugelio biologiškai svarbių molekulių šiuo būdu tiesiogiai hiperpoliarizuoti neįmanoma.
+
+Šį apribojimą apeina \textit{PHIP-X} metodas, kuriame parahidrogenu hiperpoliarizuojama pagalbinė molekulė -- pernešimo agentas, o poliarizacija į tikslinę molekulę pernešama \textit{labiliųjų protonų} (pavyzdžiui, $-$OH, $-$NH, $-$COOH grupių) cheminiais mainais \cite{Them2021, Them2024}. Taip principe galima hiperpoliarizuoti bet kurią molekulę, turinčią keičiamą protoną. Tačiau metodo efektyvumas labai jautrus mainų spartai, labiliųjų protonų relaksacijai ir tirpiklio sudėčiai \cite{Them2024}, todėl kiekvienai naujai sistemai šias sąlygas reikia ištirti atskirai.
+
+Aminorūgštys ir jų dariniai yra natūralūs PHIP-X taikiniai, nes turi kelias labiliųjų protonų grupes. Šiame darbe tirti du aminorūgšties tirozino dariniai: N-(9-fluorenilmetoksikarbonil)-L-tirozinas (Fmoc-Tyr-OH) ir N-acetil-L-tirozino etilo esteris (Ac-Tyr-OEt). Abu turi fenolio $-$OH ir amido (karbamato) $-$NH grupes, tačiau Fmoc-Tyr-OH papildomai turi laisvą karboksirūgšties grupę, o Ac-Tyr-OEt ji esterinta. Taip galima palyginti, kaip labiliųjų protonų skaičius ir tipas veikia mainus ir poliarizacijos pernašą. Pirmieji PHIP-X eksperimentai su šiais junginiais tikslinės molekulės signalo sustiprinimo neparodė \TODO{patikslinti: visai neparodė ar parodė silpną}, todėl didžioji darbo dalis skirta šios nesėkmės priežastims nustatyti: tirpumui, vandens priemaišai ir labiliųjų protonų mainų dinamikai.
+
+\textbf{Darbo tikslas} -- ištirti labiliųjų protonų cheminių mainų dinamiką tirozino darinių (Fmoc-Tyr-OH ir Ac-Tyr-OEt) ir pernešimo agento sistemoje acetone ir nustatyti veiksnius, ribojančius PHIP-X efektyvumą.
+
+\textbf{Darbo uždaviniai:}
+\begin{enumerate}
+    \item Parinkti tirpiklį, kuriame tirozino dariniai, pernešimo agento pirmtakas ir katalizatorius tirpsta pakankama koncentracija.
+    \item Atlikti PHIP-X eksperimentus su abiem tirozino dariniais ir įvertinti signalų sustiprinimą.
+    \item BMR spektroskopija priskirti labiliųjų protonų signalus, naudojant mainus su D$_2$O.
+    \item Įvertinti vandens priemaišos kiekį ir jo įtaką labiliųjų protonų mainams bei išbandyti jo pašalinimo būdus.
+    \item Remiantis gautais duomenimis, įvertinti, kuris PHIP-X etapas riboja poliarizacijos pernašą tiriamoje sistemoje.
+\end{enumerate}
+
+
+
+\section{Teorija}
+
+\subsection{Branduolių magnetinis rezonansas}
+\subsubsection{Veikimo principas}
+Sukinys $I$ ir \textit{sukininis judesio kiekio momentas} $\hat{I}$ yra kvantinėms dalelėms būdinga savybė. Operatoriaus $\hat{I}^2$ tikrinės vertės yra $I(I+1)\hbar^2$, todėl sukinio judesio kiekio momento ilgis lygus
+$\sqrt{I(I+1)}\,\hbar$. Sukinys $I$ turi $(2I+1)$ būsenų, kurias žymi magnetinis kvantinis skaičius $m$: operatoriaus $\hat{I}_z$ tikrinės vertės yra $m\hbar$, kur $m = -I, -I+1, \dots, I$. Be išorinio magnetinio lauko lygmenys yra išsigimę. Branduoliai turintys sukinį taip pat turi ir magnetinį dipolinį momentą
+\begin{equation}
+    \mathbf{\hat{\mu}}=\gamma \mathbf{\hat{I}}
+\end{equation}
+čia proporcingumo konstanta $\gamma$ (rad s$^{-1}$T$^{-1}$) atomų branduoliams yra vadinama giromagnetiniu santykiu.
+
+Branduolio magnetinis dipolinis momentas sąveikauja su išoriniu magnetiniu lauku $\mathbf{B}$, sąveikos energija aprašoma skaliarine sandauga
+\begin{equation}
+    \mathcal{\hat{H}} = -\mathbf{\hat{\mu}} \cdot \mathbf{B}
+\end{equation}
+čia magnetinis dipolinis momentas yra operatorius, o magnetinis laukas yra vektorius. Šios sąveikos pasekoje lygmenų išsigimimas dingsta -- Zėmano efektas, kurio pavyzdys yra pateiktas Pav.~\ref{fig:zeeman}. Zėmano lygmenų skirtumas $^1$H branduoliui yra daug kartų didesnis, nei $^{15}$N dėl giromagnetinio santykio $\gamma$ skirtumo.
+
+\begin{figure}[htbp]     % 'htbp' = placement preference
+    \centering
+    \includegraphics[width=0.6\textwidth]{zeeman.png}  % replace with your image name
+    \caption{Zėmano pagrindinių lygmenų skylimas $^1$H, $^{15}$N, $^{27}$Al branduoliams \cite{Levitt2008}.}
+    \label{fig:zeeman}
+\end{figure}
+
+Magnetiniame lauke magnetiniai dipoliai precesuoja aplink magnetinio lauko krypties ašį \textit{Larmoro} dažniu $\omega_0$
+\begin{equation}
+    \omega_0 = -\gamma B_0
+\end{equation}
+čia $B_0$ yra magnetinis laukas dalelės vietoje.
+
+Nuo laiko priklausomos lauko fliuktuacijos lemia relaksacijos mechanizmus šiluminėje pusiausvyroje dėl kurių Zėmano lygmenų populiacijos pasiskirsto pagal Boltsmano dėsnį. Dėl to susidaro nedidelis makroskopinis magnetinis momentas, orientuotas išorinio magnetinio lauko kryptimi -- vadinamasis \textit{išilginis magnetinis momentas}.
+
+Įjungus išorinį magnetinį lauką makroskopinis įmagnetėjimas palei $z$ ašį nusistovi pagal formulę
+\begin{equation}
+    M_z^{\mathrm{nuc}}(t) = M_{\rm eq}^{\mathrm{nuc}}(1-\exp \{-(t-t_{\mathrm{on}})/T_1\})
+\end{equation}
+čia $M_{\rm eq}^{\mathrm{nuc}}$ yra maksimalus įmagnetėjimas nusistovėjus pusiausvyrai, $t \geq t_{\mathrm{on}}$, $t_{\mathrm{on}}$ - magnetinio lauko įjungimo laikas, o $T_1$ yra žinomas kaip išilginės \textit{relaksacijos laiko konstanta}. 
+
+Paprastai išilginis įmagnetėjimas nėra tiesiogiai matuojamas kadangi jo dydis yra apie keturiomis eilėmis mažesnis nei tipinis bandinio diamagnetizmas asocijuojamas su elektronais, dėl ko eksperimentiniai išilginio įmagnetėjimo tyrimai yra nepraktiški. BMR spektroskopijoje yra matuojamas branduolio sukinio \textit{skersinis įmagnetėjimas} -- įmagnetėjimo komponentė statmena magnetiniam laukui. 
+
+Paprasčiausia impulsų seka Pav. \ref{fig:simpleseq} yra sudaryta iš trijų etapų: 
+
+\begin{enumerate}
+    \item šiluminės pusiausvyros nusistovėjimas magnetiniame lauke;
+    \item makroskopinio įmagnetėjimo pasukimas naudojant radijo dažnio impulsą;
+    \item silpno radijo dažnio signalo, kurį skleidžia precesuojantys branduoliai, detektavimas ir stiprinimas.
+\end{enumerate}
+
+Kad būtų galima matuoti skersinį įmagnetėjimą, reikia bandinio makroskopinį įmagnetėjimą pasukti iš pusiausvyros palei $z$ ašį. Tai galima atlikti naudojant $\pi/2$ radijo dažnio impulsą, kurio magnetinis laukas nukreiptas, pavyzdžiui, palei $x$ ašį. Toks impulsas pasuka įmagnetėjimą $90^\circ$ kampu apie $x$ ašį, todėl iš $+z$ krypties pilnas bandinio branduolių sukinių įmagnetėjimas atsiduria palei $-y$ ašį, kaip pavaizduota Pav.~\ref{fig:moment}.
+
+\begin{figure}[htbp]     % 'htbp' = placement preference
+    \centering
+    \includegraphics[width=0.8\textwidth]{moment.png}  % replace with your image name
+    \caption{Poliarizacijos pasiskirstymas po impulso \cite{Levitt2008}.}
+    \label{fig:moment}
+\end{figure}
+
+Kadangi branduoliai precesuoja Larmoro dažniu, po impulso skersinis makroskopinis įmagnetėjimas taip pat precesuoja apie magnetinio lauko kryptį. Precesuojantis įmagnetėjimas pagal Faradėjaus elektromagnetinės indukcijos dėsnį indukuoja kintamą įtampą bandinį gaubiančioje ritėje. Šis laikui bėgant slopstantis signalas vadinamas \textit{laisvosios indukcijos nykimu} (\textit{angl.} free induction decay, FID).
+\begin{figure}[htbp]     % 'htbp' = placement preference
+    \centering
+    \includegraphics[width=0.6\textwidth]{simpleseq.png}  % replace with your image name
+    \caption{Impulsų seka susidedanti iš vieno $90^\circ$ impulso \cite{Levitt2008}.}
+    \label{fig:simpleseq}
+\end{figure}
+FID gaunamas iš skersinio įmagnetėjimo komponenčių, kurios laiko momentu $t$ ($t = 0$ atitinka impulso pabaigą) aprašomos formulėmis
+
+\begin{equation}
+    \begin{aligned}
+        M_y^{\text{nuc}} &= -M_{\rm eq}^{\text{nuc}}  \cos(\omega_0 t) \exp\left(-\frac{t}{T_2}\right) \\
+        M_x^{\text{nuc}} &= M_{\rm eq}^{\text{nuc}}  \sin(\omega_0 t) \exp\left(-\frac{t}{T_2}\right)
+    \end{aligned}
+    \label{eq:precesija}
+\end{equation}
+
+Skersinis įmagnetėjimas nyksta, nes atskirų branduolių precesijos laikui bėgant praranda fazių koherentiškumą (išsifazuoja). $T_2$ yra \textit{skersinio įmagnetėjimo relaksacijos laiko konstanta}. Taip pat dažnai yra naudojamas atvirkštinis dydis -- \textit{relaksacijos sparta} $R_2=1/T_2$.
+
+Mažoms molekulėms skysčiuose, $T_2$ tipiškai yra tos pačios eilės dydis kaip ir $T_1$ -- kelios sekundės ar minutės. Kita vertus didelėms molekulėms skysčiuose ar kieto kūno bandiniams skersinės relaksacijos laiko konstanta $T_2$ trumpėja ir gali būti milisekundžių eilės.
+
+\begin{figure}[htbp]     % 'htbp' = placement preference
+    \centering
+    \includegraphics[width=0.7\textwidth]{spektras.png}  % replace with your image name
+    \caption{Spektras atvaizduotas dažnio skalėje hercais \cite{Levitt2008}.}
+    \label{fig:spektras}
+\end{figure}
+
+Praktikoje gautas FID yra analizuojamas naudojant skaitinę operaciją vadinamą \textit{Furjė transformacija}. Furjė transformuoto signalo realioji dalis yra funkcija
+\begin{equation}
+    S(\omega)=\frac{R_2}{R_2^2 + (\omega - \omega_0)^2},
+\end{equation}
+vadinama \textit{sugerties Lorenco profiliu}. Juostos plotis yra baigtinis ir atvirkščiai proporcingas $T_2$ -- kuo greičiau relaksuoja, tuo platesnė juosta (žr. Pav.~\ref{fig:spektras}). Pilnas juostos plotis pusės aukštyje lygus
+\begin{equation}
+    \Delta\omega_{1/2} = 2R_2 = \frac{2}{T_2}
+    \quad\Longleftrightarrow\quad
+    \Delta\nu_{1/2} = \frac{1}{\pi T_2},
+\end{equation}
+pavyzdžiui, kai $T_2 = 1$~s, juostos plotis yra apie $0{,}3$~Hz \cite{Levitt2008}.
+
+Iki šiol buvo laikoma, kad visi to paties izotopo branduoliai rezonuoja vienu dažniu $\omega_0$. Realiuose spektruose stebima daug linijų, nes branduolį veikiantis magnetinis laukas priklauso nuo jo cheminės aplinkos.
+
+\subsubsection{Cheminis poslinkis}
+
+Išorinis magnetinis laukas $B_0$ indukuoja molekulės elektronų sroves, kurios sukuria nedidelį, išoriniam laukui priešingą ir jam proporcingą vietinį magnetinį lauką. Taip valentiniai ir cheminiuose ryšiuose dalyvaujantys elektronai iš dalies ekranuoja branduolį, todėl jį veikiantis efektyvusis magnetinis laukas šiek tiek skiriasi nuo išorinio lauko
+\begin{equation}
+    B_{\text{loc},j} = (1-\sigma_j)B_0,
+    \label{eq:bloc}
+\end{equation}
+čia $\sigma_j$ yra $j$-tojo branduolio \textit{ekranavimo konstanta}, priklausanti nuo jo cheminės aplinkos. Šis reiškinys vadinamas \textit{cheminiu ekranavimu} \cite{Levitt2008}.
+Branduolio Larmoro dažnis priklauso nuo jį veikiančio efektyviojo magnetinio lauko stiprio
+\begin{equation}
+    \omega_{0,j} = -\gamma B_{\text{loc},j} = -\gamma(1-\sigma_j)B_0,
+    \label{eq:omegaj}
+\end{equation}
+todėl skirtingose cheminėse aplinkose esantys to paties izotopo branduoliai rezonuoja šiek tiek skirtingais dažniais. Kadangi šie dažnių skirtumai proporcingi $B_0$, praktikoje naudojamas normalizuotas, nuo išorinio magnetinio lauko stiprio nepriklausantis dydis -- \textit{cheminis poslinkis}
+\begin{equation}
+    \delta_j = \frac{\omega_{0,j}-\omega_{0,\text{ref}}}{\omega_{0,\text{ref}}}\times 10^{6},
+    \label{eq:delta}
+\end{equation}
+čia $\omega_{0,\text{ref}}$ yra to paties izotopo Larmoro dažnis etaloninėje medžiagoje tame pačiame magnetiniame lauke. $^1$H ir $^{13}$C branduoliams etalonu naudojamas tetrametilsilanas (TMS), kurio signalo cheminis poslinkis pagal apibrėžimą lygus $\delta = 0$. Dėl daugiklio $10^6$ cheminis poslinkis išreiškiamas milijoninėmis dalimis (\textit{angl.} parts per million, ppm). Įrašius (\ref{eq:omegaj}) į (\ref{eq:delta}), gaunamas ryšys su ekranavimo konstanta $\delta_j \approx (\sigma_{\text{ref}}-\sigma_j)\times 10^{6}$: kuo branduolys mažiau ekranuotas, tuo didesnis jo cheminis poslinkis \cite{Levitt2008}.
+
+Tipiški $^1$H cheminiai poslinkiai yra 0--12~ppm intervale. Norint cheminių poslinkių skirtumą išreikšti dažnio vienetais, jį reikia padauginti iš spektrometro darbinio dažnio: pavyzdžiui, 400~MHz spektrometre 1~ppm atitinka 400~Hz. Šis perskaičiavimas svarbus lyginant cheminių poslinkių skirtumus su J-sąveikos konstantomis, kurios matuojamos hercais ir nuo magnetinio lauko nepriklauso (žr. kitą skyrelį).
+
+\subsubsection{Sukinio-sukinio sąveika}
+\label{sec:spinspin}
+
+Sukinio-sukinio sąveikos pasireiškimas priklauso nuo tiriamosios medžiagos būsenos. Skysčiuose molekulių mobilumas yra didelis, joms būdingas transliacinis judėjimas ir rotacinis judėjimas. \textit{Transliacinis molekulių judėjimas} reiškia, kad molekulės ar atomai prasilenkia vienas pro kitą ganėtinai laisvai ir gali nukeliauti nemažą atstumą per trumpą laiką. \textit{Rotacinis molekulinis judėjimas} reiškia, kad individualios molekulės sukasi aplink savo masės centrus nenuspėjamai. Abu šie mobilumo tipai suvidurkina daugelį branduolių sukinių sąveikų, taip supaprastindami branduolių sukinių elgesį. Skysčiai, kuriuose transliacinis ir rotacinis judėjimai į visas puses yra vienodi, vadinami \textit{izotropiniais}.
+
+Branduolių sukiniai tarpusavyje sąveikauja dviem skirtingais mechanizmais.
+
+\textit{Tiesioginė dipolio-dipolio sąveika}: sukiniai vienas kitą veikia savo kuriamais magnetiniais laukais tiesiogiai per erdvę, neįtraukiant elektronų. Ši sąveika stipri (artimai esančių protonų porai ji siekia dešimtis kilohercų), tačiau priklauso nuo sukinius jungiančio vektoriaus orientacijos magnetinio lauko atžvilgiu. Izotropiniame skystyje greitas molekulių judėjimas šią priklausomybę suvidurkina iki nulio, todėl dipolio-dipolio sąveika -- tiek tarp skirtingų molekulių, tiek molekulės viduje -- spektre nestebima. Vis dėlto dėl molekulių judėjimo atsirandančios šios sąveikos fliuktuacijos yra vienas pagrindinių branduolių relaksacijos mechanizmų \cite{Levitt2008}.
+
+\textit{Netiesioginė sukinio-sukinio sąveika}, arba \textit{J-sąveika}, perduodama per cheminius ryšius sudarančius elektronus: vieno branduolio sukinys poliarizuoja ryšio elektronus, o šie veikia kito branduolio sukinį. Izotropinė J-sąveikos dalis nepriklauso nuo molekulės orientacijos, todėl molekulių judėjimas jos nesuvidurkina ir ji stebima izotropinių skysčių spektruose. J-sąveikos konstanta $J$ matuojama hercais ir, skirtingai nei cheminių poslinkių skirtumai, nuo išorinio magnetinio lauko nepriklauso \cite{Levitt2008}.
+
+Kadangi izotropiniuose skysčiuose spektre išlieka tik cheminis poslinkis ir J-sąveika, sistemos Hamiltonianą (kampinio dažnio vienetais, $\hbar = 1$) galima užrašyti
+\begin{equation}
+    \hat{\mathcal{H}} = \hat{\mathcal{H}}_0 + \hat{\mathcal{H}}_{\text{RF}},
+\end{equation}
+čia $\hat{\mathcal{H}}_{\text{RF}}$ aprašo sąveiką su radijo dažnio lauku (pavyzdžiui, $\pi/2$ impulsu), o $\hat{\mathcal{H}}_0$ -- visas kitas reikšmingas sąveikas molekulės viduje, įskaitant J-sąveiką
+\begin{equation}
+    \hat{\mathcal{H}}_0 = \sum_j \omega_{0,j}\hat{I}_{jz} + \sum_{j<k} 2\pi J_{jk}\,\hat{\mathbf{I}}_j \cdot \hat{\mathbf{I}}_k ,
+    \label{eq:H0}
+\end{equation}
+čia $j$ ir $k$ -- sukinių indeksai, $\hat{I}_{jz}$ -- $j$-tojo sukinio judesio kiekio momento projekcijos $z$ ašyje operatorius, $\hat{\mathbf{I}}_j = \hat{I}_{jx}\mathbf{e}_x + \hat{I}_{jy}\mathbf{e}_y + \hat{I}_{jz}\mathbf{e}_z$ -- jo vektorinis operatorius, $J_{jk}$ -- $j$-tojo ir $k$-tojo sukinių J-sąveikos konstanta, o $\omega_{0,j}$ -- izotropinis $j$-tojo sukinio Larmoro dažnis (\ref{eq:omegaj}). Kai etaloninės medžiagos ekranavimas nedidelis, iš (\ref{eq:delta}) jį galima išreikšti per cheminį poslinkį
+\begin{equation}
+    \omega_{0,j} = \omega_{0,\text{ref}}\left(1 + \delta_j\times 10^{-6}\right) \approx -\gamma B_0\left(1 + \delta_j\times 10^{-6}\right).
+\end{equation}
+
+\subsubsubsection{Silpnai ir stipriai susietieji sukiniai}
+
+Sukinių sistema vadinama \textit{silpnai susietąja}, jei kiekvienai sukinių porai galioja nelygybė
+\begin{equation}
+    \left| \omega_{0,j}-\omega_{0,k}\right|\gg 2\pi\left|J_{jk}\right| ,
+\end{equation}
+t.\,y. Larmoro dažnių skirtumas, išreikštas hercais, yra daug didesnis už J-sąveikos konstantą \cite{Levitt2008, Pravdivtsev2022}. Tokiu atveju J-sąveikos operatoriaus skersines dalis galima atmesti ir naudoti supaprastintą Hamiltoniano formą
+\begin{equation}
+    \hat{\mathcal{H}}_{0}^{\text{silpn.}} = \sum_j \omega_{0,j}\hat{I}_{jz} + \sum_{j<k} 2\pi J_{jk}\hat{I}_{jz} \hat{I}_{kz}.
+\end{equation}
+Silpnai susietųjų sukinių spektras paklūsta pirmos eilės taisyklėms: sukinio linija, kurį veikia $n$ ekvivalenčių sukinių-$\frac{1}{2}$, skyla į $n+1$ linijų \textit{multipletą}, kurio gretimos linijos nutolusios per $J$, o intensyvumai proporcingi binominiams koeficientams (dubletas 1:1, tripletas 1:2:1 ir t.\,t.).
+
+Kadangi cheminių poslinkių skirtumai hercais didėja kartu su $B_0$, o $J$ nuo lauko nepriklauso, tas pats sukinių porų rinkinys stipriame lauke gali būti silpnai susietas, o silpname lauke -- stipriai. Jei $\left|\omega_{0,j}-\omega_{0,k}\right| \sim 2\pi\left|J_{jk}\right|$ arba mažesnis, sukiniai yra \textit{stipriai susietieji}: Hamiltoniano tikrinės būsenos nebėra paprastos sandaugos $|\alpha\beta\rangle$, $|\beta\alpha\rangle$, o spektro linijų padėtys ir intensyvumai nebeatitinka pirmos eilės taisyklių. Ribiniu atveju, kai sukinių Larmoro dažniai sutampa ir jų J-sąveikos su visais kitais sukiniais yra vienodos, sukiniai vadinami \textit{magnetiškai ekvivalenčiais}. Tokių sukinių tarpusavio J-sąveika spektre nepasireiškia \cite{Levitt2008}.
+
+\subsubsubsection{Singletinė ir tripletinės būsenos}
+
+Dviejų sukinių-$\frac{1}{2}$ sistemą, kai sukiniai stipriai susieti arba ekvivalentūs, patogu aprašyti ne sandaugų $|\alpha\alpha\rangle$, $|\alpha\beta\rangle$, $|\beta\alpha\rangle$, $|\beta\beta\rangle$ baze, o singletine ir tripletinėmis būsenomis \cite{Tayler2011}
+\begin{equation}
+    \begin{aligned}
+        |S_0\rangle &= \tfrac{1}{\sqrt{2}}\left(|\alpha\beta\rangle - |\beta\alpha\rangle\right), &
+        |T_{+1}\rangle &= |\alpha\alpha\rangle, \\
+        |T_0\rangle &= \tfrac{1}{\sqrt{2}}\left(|\alpha\beta\rangle + |\beta\alpha\rangle\right), &
+        |T_{-1}\rangle &= |\beta\beta\rangle,
+    \end{aligned}
+    \label{eq:ST}
+\end{equation}
+čia indeksas žymi suminės sukinio projekcijos kvantinį skaičių $m$. Tripletinės būsenos yra simetrinės sukinių sukeitimo atžvilgiu, o singletinė -- antisimetrinė. Singletinės būsenos suminis sukinys lygus nuliui, todėl ji neturi magnetinio momento ir BMR spektre tiesiogiai nestebima.
+
+Suminės sukinio projekcijos operatorius $\hat{I}_{1z}+\hat{I}_{2z}$ komutuoja su Hamiltonianu (\ref{eq:H0}), todėl laisvos evoliucijos metu maišytis gali tik vienodą $m$ turinčios būsenos, t.\,y. $|S_0\rangle$ ir $|T_0\rangle$. J-sąveika simetriška sukinių sukeitimo atžvilgiu ir šių būsenų nesumaišo -- ji tik nustato jų energijų skirtumą $2\pi J$. Būsenas $|S_0\rangle$ ir $|T_0\rangle$ sumaišo tik sukinių Larmoro dažnių skirtumas $\Delta\omega = \omega_{0,1}-\omega_{0,2}$. Šią dviejų lygmenų sistemą patogu vaizduoti Blocho sferoje: būsena sukasi apie ašį, pakrypusią nuo $z$ ašies kampu $\theta$, dažniu $\Omega$ \cite{Tayler2011}:
+\begin{equation}
+    \tan\theta = \frac{\Delta\omega}{2\pi J}, \qquad
+    \Omega = \sqrt{(2\pi J)^2 + \Delta\omega^2}.
+    \label{eq:theta}
+\end{equation}
+Pradėjus nuo $|T_0\rangle$, didžiausia laisvos evoliucijos metu į $|S_0\rangle$ pereinanti dalis lygi $\sin^2\theta$. Silpnai susietiems sukiniams $\theta \approx \pi/2$, ir singletinė bei tripletinė būsenos viena į kitą virsta Larmoro dažnių skirtumo dažniu. Stipriai susietiems (beveik ekvivalentiems) sukiniams $\theta$ mažas ir maišymasis slopinamas, o magnetiškai ekvivalentiems sukiniams $\theta = 0$: $|S_0\rangle$ ir $|T_0\rangle$ yra tikslios Hamiltoniano tikrinės būsenos ir viena į kitą nevirsta \cite{Tayler2011}.
+
+Singletinė būsena yra svarbi dėl dviejų priežasčių. Pirma, ji gali būti ilgaamžė: pagrindinis sukinių poros relaksacijos mechanizmas -- jų tarpusavio dipolio-dipolio sąveika -- yra simetriškas sukinių sukeitimo atžvilgiu ir antisimetrinės singletinės būsenos su tripletinėmis nesumaišo. Pavyzdžiui, beveik ekvivalenčių tripeptido alanilglicilglicino protonų singletinės būsenos gyvavimo trukmė $T_S = 11{,}5$~s, tuo tarpu $T_1 \approx 0{,}75$~s \cite{Tayler2011}. Antra, molekulinio vandenilio branduolių sukinių būsena parahidrogene yra būtent singletinė būsena $|S_0\rangle$ (žr. \ref{sec:para}~skyrių), todėl kampas $\theta$ nusako, kada parahidrogeno sukinių tvarka gali virsti stebimu įmagnetėjimu.
+
+\subsection{Parahidrogenas}
+\label{sec:para}
+
+Molekulinis vandenilis H$_2$ egzistuoja kaip du branduolinio sukinio izomerai -- \textit{parahidrogenas} (pH$_2$) ir \textit{ortohidrogenas} (oH$_2$). Protonai yra fermionai, todėl pagal apibendrintą Paulio principą dviejų protonų banginė funkcija turi būti antisimetrinė jų sukeitimo atžvilgiu. Parahidrogeno branduolių sukinių būsena yra antisimetrinė singletinė būsena $|S_0\rangle$, todėl jai atitinka simetrinės rotacinės būsenos (lyginiai rotacinio kvantinio skaičiaus skaičiai). Ortohidrogeno sukinių būsena yra viena iš trijų simetrinių tripletinių būsenų (\ref{eq:ST}), kurioms atitinka antisimetrinės rotacinės būsenos (nelyginiai rotacinio kvantinio skaičiaus skaičiai) \cite{Pravdivtsev2022, Buntkowsky2022}.
+
+Parahidrogenas užima žemiausią rotacinį lygmenį, o energijos tarpas iki žemiausio ortohidrogeno lygmens yra didelis (temperatūros vienetais apie 170{,}5~K) \cite{Pravdivtsev2022}. Kambario temperatūroje visos keturios sukinių būsenos užpildytos beveik vienodai, todėl vandenilyje yra apie 25~\% pH$_2$ ir 75~\% oH$_2$. Atšaldžius vandenilį iki skysto azoto temperatūros (77~K), pH$_2$ dalis padidėja iki maždaug 50~\%, o apie 25~K temperatūroje pasiekia apie 99~\% \cite{Buntkowsky2022, Pravdivtsev2022}. Orto-para virsmą draudžia simetrija, todėl be katalizatoriaus jis vyksta labai lėtai. Praturtinimui naudojami paramagnetiniai katalizatoriai (pavyzdžiui, geležies(III) oksidas), o praturtintą pH$_2$ be katalizatoriaus galima saugoti kelias savaites \cite{Buntkowsky2022, Them2024}.
+
+Spektro signalo intensyvumas proporcingas sukinių lygmenų užpildų skirtumui, kurį apibūdina \textit{poliarizacija}
+\begin{equation}
+    P = \frac{n_\alpha - n_\beta}{n_\alpha + n_\beta},
+\end{equation}
+čia $n_\alpha$ ir $n_\beta$ -- lygmenų užpildos. Šiluminėje pusiausvyroje poliarizacija lygi
+\begin{equation}
+    P_{\text{eq}} = \tanh\left(\frac{\hbar\gamma B_0}{2k_B T}\right) \ll 1 ,
+\end{equation}
+ir net stipriausiame šiuo metu prieinamame 28{,}2~T lauke 300~K temperatūroje $^1$H poliarizacija tėra apie $9{,}6\times 10^{-5}$, o $^{13}$C -- dar keturis kartus mažesnė \cite{Buntkowsky2022}. Būseną, kurioje poliarizacija daug didesnė už šiluminę, vadiname \textit{hiperpoliarizuota}, o jos stiprinimo koeficientas
+\begin{equation}
+    \varepsilon = \frac{P_{\text{hyp}}}{P_{\text{eq}}}.
+\end{equation}
+
+Pats parahidrogenas BMR signalo neduoda: abu jo protonai magnetiškai ekvivalentūs ($\theta = 0$, žr. \ref{sec:spinspin}~skyrių), o singletinė būsena neturi magnetinio momento. Tačiau singletinė būsena yra visiškai sutvarkyta sukinių būsena, todėl parahidrogenas yra beveik vienetinės sukinių tvarkos šaltinis. Šią tvarką galima paversti stebimu įmagnetėjimu, jei parahidrogeno protonų simetrija suardoma -- tai pasiekiama cheminės reakcijos metu \cite{Buntkowsky2022}.
+
+\subsection{Parahidrogeno indukuota poliarizacija}
+
+\textit{Parahidrogeno indukuotos poliarizacijos} (\textit{angl.} parahydrogen-induced polarization, PHIP) metodu pH$_2$ katalizatoriaus pagalba prijungiamas prie nesočiosios molekulės jungties \cite{Bowers1987, Gloggler2013}. Sukinių požiūriu cheminė reakcija yra staigus Hamiltoniano pokytis: magnetiškai ekvivalenti H$_2$ protonų pora virsta dviem produkto protonais, kurie užima skirtingas chemines padėtis, turi skirtingus cheminius poslinkius ir yra susieti tipiškai 1--20~Hz J-sąveika \cite{Buntkowsky2022}. Kol protonai ekvivalentūs, singletinės būsenos tankio operatorius komutuoja su Hamiltonianu ir laike nekinta. Kai simetrija suardoma, jų komutatorius tampa proporcingas Larmoro dažnių skirtumui ir singletinė sukinių tvarka pradeda evoliucionuoti (žr. (\ref{eq:theta})). Atskiros molekulės hidrinamos skirtingais laiko momentais, todėl per reakcijos laiką (kelios ar keliolika sekundžių) osciliuojančios tankio operatoriaus dalys išsividurkina ir lieka tik stacionarios jo dalys \cite{Buntkowsky2022, Pravdivtsev2022}. Kokia sukinių tvarka lieka, lemia sukinių susietumo režimas hidrinimo lauke, todėl išskiriami du pagrindiniai PHIP variantai.
+
+\textit{PASADENA} (\textit{angl.} parahydrogen and synthesis allow dramatically enhanced nuclear alignment) -- hidrinimas vyksta stipriame BMR spektrometro magnetiniame lauke \cite{Bowers1987}. Čia pH$_2$ kilmės protonai paprastai silpnai susieti, ir išsividurkinus lieka vadinamoji $ZZ$ sukinių tvarka
+\begin{equation}
+    \hat{\rho}_{\text{PASADENA}} = \tfrac{1}{4}\hat{1} - \hat{I}_{1z}\hat{I}_{2z}.
+\end{equation}
+Spektre ji pasireiškia dviem sustiprintais priešfaziais (\textit{angl.} antiphase) dubletais, kurių bendras įmagnetėjimas lygus nuliui \cite{Pravdivtsev2022, Gloggler2013}.
+
+\textit{ALTADENA} (\textit{angl.} adiabatic longitudinal transport after dissociation engenders net alignment) -- hidrinimas vyksta silpname (pavyzdžiui, Žemės) magnetiniame lauke, kuriame protonai stipriai susieti, o po to bandinys adiabatiškai perkeliamas į stiprų lauką \cite{Pravica1988}. Adiabatinio lauko kitimo metu singletinė būsena pereina į vieną iš $|\alpha\beta\rangle$, $|\beta\alpha\rangle$ būsenų, ir gaunama sukinių tvarka
+\begin{equation}
+    \hat{\rho}_{\text{ALTADENA}} = \tfrac{1}{4}\hat{1} - \hat{I}_{1z}\hat{I}_{2z} \pm \tfrac{1}{2}\left(\hat{I}_{1z} - \hat{I}_{2z}\right),
+\end{equation}
+kurioje kiekvienas protonas yra poliarizuotas, tačiau priešingais ženklais, todėl molekulės suminė poliarizacija lieka lygi nuliui. Ženklą lemia cheminių poslinkių skirtumo ir J-sąveikos konstantos ženklai \cite{Pravdivtsev2022}.
+
+Abiem atvejais pH$_2$ sukinių tvarka gali būti toliau perduodama kitiems produkto branduoliams, pavyzdžiui, $^{13}$C ar $^{15}$N, keičiant magnetinį lauką (laukų ciklu) arba taikant impulsų sekas, tokias kaip INEPT ar DEPT \cite{Pravdivtsev2022, Them2024}. Tokiais metodais pasiekiama 40--80~\% poliarizacija \cite{Them2024}. Tačiau hidrinamojo PHIP taikymą riboja tai, kad tiriamoji molekulė turi turėti nesočiąją jungtį (arba jos pirmtakas turi būti specialiai susintetintas), todėl hiperpoliarizuojamų molekulių ratas lieka siauras \cite{Them2024}.
+
+\subsection{PHIP-X: poliarizacijos pernaša protonų mainais}
+\label{sec:phipx}
+
+\textit{PHIP-X} (\textit{angl.} PHIP relayed via proton exchange) apeina nesočiosios jungties reikalavimą: parahidrogenu poliarizuojama ne pati tikslinė molekulė, o \textit{pernešimo agentas} -- molekulė su \textit{labiliuoju} (keičiamu) protonu, pavyzdžiui, hidroksilo grupės protonu. Cheminių mainų metu šis protonas pereina į tikslinę molekulę ir perneša į ją poliarizaciją \cite{Them2021, Them2024}. Them ir kt. \cite{Them2024} išskiria keturis PHIP-X etapus:
+\begin{enumerate}
+    \item[A.] nesočiojo pirmtako (pavyzdžiui, propargilo alkoholio) hidrinimas pH$_2$, naudojant rodžio katalizatorių, gaunant hiperpoliarizuotą pernešimo agentą (alilo alkoholį);
+    \item[B.] pH$_2$ kilmės protonų sukinių tvarkos perdavimas pernešimo agento labiliajam protonui;
+    \item[C.] labiliojo protono mainai su tikslinės molekulės labiliuoju protonu;
+    \item[D.] poliarizacijos perdavimas tikslinės molekulės branduoliui (pavyzdžiui, $^{13}$C) laukų ciklu arba impulsų seka (DEPT, INEPT).
+\end{enumerate}
+% TODO: čia tiktų tiriamos dviejų komponentų sistemos reakcijos schema (pernešimo agentas + tikslinė molekulė).
+
+Etapas A yra pakankamai efektyvus: naudojant 50~\% praturtintą pH$_2$, pernešimo agento poliarizacija siekė apie 13~\% \cite{Them2024}. Galutinę tikslinės molekulės poliarizaciją labiausiai riboja etapai C ir D. Šiuo metodu pasiekta, pavyzdžiui, 1{,}2~\% $^{15}$N poliarizacija karbamide, 0{,}026~\% $^{13}$C poliarizacija pieno rūgštyje ir apie 0{,}01~\% $^{13}$C poliarizacija metanolyje \cite{Them2024}.
+
+PHIP-X efektyvumą lemia keli tarpusavyje susiję veiksniai \cite{Them2024}:
+\begin{itemize}
+    \item \textit{Mainų sparta.} Sukinių dinamikos modeliavimas rodo, kad egzistuoja optimali labiliųjų protonų mainų sparta (apie $200~\text{s}^{-1}$): esant lėtesniems ar greitesniems mainams tikslinės molekulės poliarizacija mažesnė. Per lėti mainai nespėja pernešti poliarizacijos, kol ji neišrelaksavo, o mainai, vykstantys poliarizacijos perdavimo sekos metu, ardo perdavimui reikalingas daugiasukines būsenas.
+    \item \textit{Labiliųjų protonų relaksacija.} Kuo ilgesnis labiliųjų protonų $T_1$, tuo didesnė tikslinės molekulės poliarizacija, todėl svarbus tirpiklio parinkimas.
+    \item \textit{Komponentų koncentracijų santykis.} Pirmtako ir tikslinės molekulės koncen\-tracijų santykiui esant per mažam, dalis tikslinių molekulių nesąveikauja su pernešimo agentu; esant per dideliam, poliarizaciją perima nesureagavęs pirmtakas arba jau išrelaksavęs agentas. Pieno rūgščiai optimalus santykis $c_1/c_{\text{LA}}$ buvo apie $3{,}5$.
+    \item \textit{Magnetiniai laukai ir pernašos seka.} Poliarizacijos dydis priklauso nuo hidrinimo lauko, o DEPT seka efektyviau perduoda poliarizaciją iš stipriai susieto, nekeičiamo protono ($^1J_{\text{CH}} \approx 140$~Hz) nei tiesiai iš labiliojo protono ($J \approx 3$~Hz), nes trumpa seka mažiau paveikiama mainų ir relaksacijos.
+\end{itemize}
+Taigi PHIP-X efektyvumas tiesiogiai priklauso nuo cheminių mainų dinamikos dviejų komponentų (pernešimo agento ir tikslinės molekulės) sistemoje, todėl toliau aptariamas cheminių mainų aprašymas BMR.
+
+\subsection{Cheminiai mainai}
+
+\textit{Cheminiai mainai} -- procesas, kurio metu branduolys pereina iš vienos cheminės aplinkos į kitą, pavyzdžiui, labilusis protonas pereina iš vienos molekulės į kitą \cite{Bain2003}. Paprasčiausias atvejis -- mainai tarp dviejų padėčių A ir B
+\begin{equation}
+    \mathrm{A} \underset{k_{BA}}{\overset{k_{AB}}{\rightleftharpoons}} \mathrm{B},
+\end{equation}
+čia $k_{AB}$ ir $k_{BA}$ -- pirmos eilės greičio konstantos. Pusiausvyroje $k_{AB}\,p_A = k_{BA}\,p_B$, kur $p_A$ ir $p_B$ -- padėčių užpildos ($p_A + p_B = 1$), o mainų sparta apibūdinama dydžiu $k_{\text{ex}} = k_{AB} + k_{BA}$.
+
+Mainų įtaką įmagnetėjimui aprašo Blocho lygtys, papildytos mainų nariais -- \textit{Blocho-McConnello lygtys} \cite{McConnell1958}. Skersiniam įmagnetėjimui $M^{+} = M_x + iM_y$ jos užrašomos
+\begin{equation}
+    \begin{aligned}
+        \frac{dM_A^{+}}{dt} &= \left(i\omega_{0,A} - R_{2,A} - k_{AB}\right)M_A^{+} + k_{BA}M_B^{+}, \\
+        \frac{dM_B^{+}}{dt} &= \left(i\omega_{0,B} - R_{2,B} - k_{BA}\right)M_B^{+} + k_{AB}M_A^{+},
+    \end{aligned}
+\end{equation}
+o išilginiam įmagnetėjimui
+\begin{equation}
+    \begin{aligned}
+        \frac{dM_{z,A}}{dt} &= -R_{1,A}\left(M_{z,A} - M_{\text{eq},A}\right) - k_{AB}M_{z,A} + k_{BA}M_{z,B}, \\
+        \frac{dM_{z,B}}{dt} &= -R_{1,B}\left(M_{z,B} - M_{\text{eq},B}\right) - k_{BA}M_{z,B} + k_{AB}M_{z,A}.
+    \end{aligned}
+    \label{eq:BMz}
+\end{equation}
+Išilginės lygtys (\ref{eq:BMz}) aprašo, kaip įmagnetėjimas (taip pat ir hiperpoliarizacija) mainais teka iš vienos padėties į kitą ir kartu relaksuoja. Būtent šis procesas PHIP-X metu perneša poliarizaciją iš pernešimo agento į tikslinę molekulę.
+
+Spektro forma priklauso nuo mainų spartos, palyginti su padėčių rezonansinių dažnių skirtumu $\Delta\omega = \left|\omega_{0,A}-\omega_{0,B}\right|$ \cite{Bain2003}:
+\begin{itemize}
+    \item \textit{Lėti mainai} ($k_{\text{ex}} \ll \Delta\omega$) -- stebimos dvi atskiros linijos padėčių dažniuose, kurios dėl mainų papildomai išplatėja: $\Delta\nu_{1/2}$ padidėja dydžiu $k_{AB}/\pi$ (A linijai) ir $k_{BA}/\pi$ (B linijai).
+    \item \textit{Tarpiniai mainai} ($k_{\text{ex}} \sim \Delta\omega$) -- linijos platėja, artėja viena prie kitos ir susilieja. Simetriniu atveju ($p_A = p_B$, $k_{AB} = k_{BA} = k$) linijos susilieja, kai $k = \pi\Delta\nu/\sqrt{2}$, kur $\Delta\nu = \Delta\omega/2\pi$.
+    \item \textit{Greiti mainai} ($k_{\text{ex}} \gg \Delta\omega$) -- stebima viena siaura linija ties užpildomis pasvertu vidutiniu dažniu $\bar{\omega} = p_A\,\omega_{0,A} + p_B\,\omega_{0,B}$.
+\end{itemize}
+Kadangi $\Delta\omega$ didėja kartu su $B_0$, tie patys mainai stipriame lauke gali būti lėti, o silpname -- greiti. Labiliųjų protonų mainų sparta priklauso nuo tirpiklio, komponentų koncentracijų ir temperatūros, todėl ją galima nustatyti iš linijų formos arba magnetizacijos pernašos eksperimentų \cite{Bain2003}. PHIP-X atveju ši sparta, palyginti su labiliųjų protonų relaksacijos sparta ir poliarizacijos perdavimo sekos trukme, lemia, kokia pH$_2$ sukinių tvarkos dalis pasiekia tikslinę molekulę \cite{Them2024}.
+
+\subsubsection{Daugelio padėčių mainai, vanduo ir deuterio mainai}
+\label{sec:water}
+
+Realiame PHIP-X bandinyje labilieji protonai keičiasi ne tarp dviejų, o tarp kelių padėčių: pernešimo agento ir jo pirmtako $-$OH grupių, tikslinės molekulės labiliųjų grupių ir tirpiklyje esančio vandens. Jei visi šie mainai greiti, stebima viena bendra linija, kurios cheminis poslinkis yra visų padėčių poslinkių vidurkis, pasvertas protonų dalimis:
+\begin{equation}
+    \delta_{\text{obs}} = \sum_i x_i\,\delta_i, \qquad x_i = \frac{n_i c_i}{\sum_j n_j c_j},
+    \label{eq:davg}
+\end{equation}
+čia $c_i$ -- $i$-tosios molekulės koncentracija, $n_i$ -- labiliųjų protonų skaičius joje. Todėl bendros linijos padėtis priklauso nuo vandens kiekio ir iš jos galima įvertinti vandens dalį bandinyje. Greitųjų mainų riboje dviejų padėčių linija dėl mainų papildomai išplatėja dydžiu
+\begin{equation}
+    \Delta\nu_{\text{ex}} = \frac{4\pi\,p_A p_B\,(\Delta\nu)^2}{k_{\text{ex}}},
+    \label{eq:fastbroad}
+\end{equation}
+kur $\Delta\nu$ -- padėčių dažnių skirtumas hercais \cite{Bain2003}, todėl iš linijos pločio galima įvertinti mainų spartą.
+
+Tas pats vidurkinimas taikomas ir poliarizacijai. Jei mainai daug greitesni už relaksaciją, pernešimo agento labiliojo protono hiperpoliarizacija pasiskirsto tarp visų bendro rinkinio labiliųjų protonų, ir paprasčiausiu įvertinimu (nepaisant relaksacijos)
+\begin{equation}
+    P_{\text{rinkinio}} \approx P_{\text{agento}}\,\frac{n_{\text{ag}}c_{\text{ag}}}{\sum_j n_j c_j}.
+    \label{eq:dilution}
+\end{equation}
+Vanduo turi du labiliuosius protonus, todėl net nedidelis jo kiekis gali sudaryti didžiąją rinkinio dalį. Pavyzdžiui, 0{,}1~\% (masės) vandens acetone-d$_6$ atitinka apie 50~mM H$_2$O, t.~y. apie 100~mM labiliųjų protonų -- daugiau nei tipinė pernešimo agento koncentracija (apie 90~mM \cite{Them2024}). Taigi vanduo PHIP-X sistemoje veikia kaip poliarizacijos „kriauklė“: jis praskiedžia poliarizaciją ir, papildomai, keičia mainų spartą bei labiliųjų protonų relaksaciją.
+
+Labiliuosius protonus BMR spektre patogu identifikuoti pridedant D$_2$O. Deuteris ($^2$H) keičiasi su labiliaisiais protonais, todėl jų $^1$H signalai mažėja arba išnyksta, o bendra $-$OH/H$_2$O linija pasislenka link HDO poslinkio, tuo tarpu prie anglies prijungtų protonų signalai nepakinta. Taip D$_2$O mainai leidžia atskirti keičiamus protonus nuo nekeičiamų ir kokybiškai įvertinti jų mainų spartą.
+
+
+\section{Metodika}
+
+\subsection{Medžiagos}
+
+Tirti tikslinės molekulės -- tirozino dariniai Fmoc-Tyr-OH ir Ac-Tyr-OEt (Pav.~\ref{fig:strukturos}), pernešimo agento pirmtakas -- \TODO{propargilo alkoholis?}, katalizatorius -- \TODO{[Rh(dppb)(COD)]BF$_4$?}. Tirpiklis -- acetonas-d$_6$ \TODO{gamintojas, deuteravimo laipsnis, nurodytas vandens kiekis}. Labiliųjų protonų priskyrimui naudotas D$_2$O \TODO{gamintojas}. Visų medžiagų gamintojai ir grynumas pateikti \TODO{lentelėje / tekste}.
+
+\begin{figure}[h!]
+    \centering
+    \setchemfig{atom sep=1.8em}
+    \begin{tabular}{c@{\hspace{1.5cm}}c}
+        \chemfig{{\color{red}H}O-*6(-=-(-CH_2-[:-30]CH(-[6]N{\color{red}H}-[6]Fmoc)-[:30]C(=[2]O)-[:-30]O{\color{red}H})=-=)}
+        &
+        \chemfig{{\color{red}H}O-*6(-=-(-CH_2-[:-30]CH(-[6]N{\color{red}H}-[:-30]C(=[6]O)-[:30]CH_3)-[:30]C(=[2]O)-[:-30]OEt)=-=)} \\[2ex]
+        Fmoc-Tyr-OH & Ac-Tyr-OEt \\[4ex]
+        \chemfig{HC~C-CH_2-O{\color{red}H}}
+        &
+        \chemfig{H_2C=CH-CH_2-O{\color{red}H}} \\[2ex]
+        propargilo alkoholis (pirmtakas) & alilo alkoholis (pernešimo agentas)
+    \end{tabular}
+    \caption{Tirtų junginių struktūros. Raudonai pažymėti labilieji (keičiami) protonai. \TODO{patikrinti pernešimo agentą}}
+    \label{fig:strukturos}
+\end{figure}
+
+\subsection{Tirpumo bandymai}
+
+Kadangi PHIP-X reikalauja, kad tame pačiame tirpiklyje tirptų tikslinė molekulė, pernešimo agento pirmtakas, katalizatorius ir vandenilis, o tirpiklis neturėtų savų labiliųjų protonų, tirozino darinių tirpumas išbandytas keliuose deuteruotuose tirpikliuose \TODO{kuriuose: acetonas-d$_6$, metanolis-d$_4$, CDCl$_3$, DMSO-d$_6$, ...}. Į \TODO{tūris} tirpiklio dėta \TODO{masė} junginio, mišinys \TODO{maišytas / apdorotas ultragarsu / šildytas}, o tirpumas vertintas \TODO{vizualiai / pagal BMR signalo intensyvumą}.
+
+\subsection{Bandinių paruošimas ir vandens šalinimas}
+
+PHIP-X bandiniai ruošti \TODO{tūris} acetone-d$_6$, kuriame ištirpinta \TODO{c} mM tikslinės molekulės, \TODO{c} mM pirmtako ir \TODO{c} mM katalizatoriaus. Vandens kiekiui sumažinti išbandyta: \TODO{pvz. molekuliniai sietai (3~Å, kiek laiko), kietųjų medžiagų džiovinimas vakuume, darbas inertinėje atmosferoje, šviežiai atidarytos ampulės}. Vandens kiekis vertintas iš bendros $-$OH/H$_2$O linijos padėties ir integralo $^1$H spektre (žr. \ref{sec:water} skyrių).
+
+D$_2$O mainų eksperimentuose į bandinį palaipsniui pridėta \TODO{tūriai} D$_2$O ir po kiekvieno priedo užrašytas $^1$H spektras.
+
+\subsection{PHIP-X eksperimentas}
+
+Parahidrogenas gautas \TODO{generatorius, temperatūra, praturtinimas \%}. pH$_2$ \TODO{slėgis} bar slėgiu \TODO{t} s leistas per bandinį \TODO{burbuliuojant per kapiliarą / purtant mėgintuvėlį} esant \TODO{laukas: spektrometro lauke (PASADENA) / žemame lauke (ALTADENA) / magnetiniame ekrane}. Po hidrinimo bandinys \TODO{perneštas į spektrometrą per $t$ s}, ir iškart užrašytas \TODO{$^1$H spektras su $\pi/4$ impulsu / $^{13}$C DEPT / INEPT}. Pakartojus matavimą po visiškos relaksacijos užrašytas pusiausvyrinis (terminis) spektras palyginimui.
+
+\subsection{BMR matavimai}
+
+Spektrai užrašyti \TODO{spektrometras, $B_0$ (MHz $^1$H)}, \TODO{temperatūra} temperatūroje. $^1$H spektrams naudota \TODO{impulsų seka, skenų skaičius, laukimo laikas}. Išilginės relaksacijos laikai $T_1$ matuoti \TODO{inversijos atsistatymo seka} \TODO{jei matuota}. Cheminiai poslinkiai kalibruoti pagal liekamąjį acetono-d$_6$ signalą (2{,}05~ppm).
+
+\subsection{Duomenų analizė}
+
+Spektrai apdoroti \TODO{programa: MestReNova / TopSpin / Python}: atlikta Furjė transformacija, fazės ir bazinės linijos korekcija. Linijų plotis $\Delta\nu_{1/2}$ nustatytas aproksimuojant linijas Lorenco funkcija. Mainų sparta įvertinta iš papildomo linijų išplitimo (lėtųjų mainų atveju $k = \pi\,\Delta\nu_{\text{ex}}$, greitųjų -- pagal (\ref{eq:fastbroad}) lygtį), o vandens dalis -- iš bendros linijos padėties pagal (\ref{eq:davg}) lygtį.
+
+Signalo sustiprinimas apskaičiuotas kaip hiperpoliarizuoto ir terminio signalų integralų santykis
+\begin{equation}
+    \varepsilon = \frac{S_{\text{hyp}}}{S_{\text{term}}}\cdot\frac{N_{\text{term}}}{N_{\text{hyp}}},
+\end{equation}
+kur $N$ -- skenų skaičius (kitiems parametrams, pvz., imtuvo stiprinimui, skiriantis, reikia atitinkamos korekcijos). Poliarizacija gaunama $P_{\text{hyp}} = \varepsilon\,P_{\text{eq}}$.
+
+
+\section{Rezultatai}
+
+\subsection{Tirpumas}
+
+Tirpumo bandymų rezultatai pateikti \ref{tab:tirpumas} lentelėje. Iš išbandytų tirpiklių abu tirozino dariniai pakankamai tirpo acetone-d$_6$, todėl jis pasirinktas tolesniems eksperimentams. \TODO{aprašyti problemas: kurie netirpo, kurie netinka dėl savų labiliųjų protonų (pvz. metanolis-d$_4$, D$_2$O) ar katalizatoriaus}.
+
+\begin{table}[h!]
+    \centering
+    \caption{Tirozino darinių tirpumas deuteruotuose tirpikliuose. \TODO{užpildyti}}
+    \label{tab:tirpumas}
+    \begin{tabular}{lccl}
+        \hline
+        Tirpiklis & Fmoc-Tyr-OH & Ac-Tyr-OEt & Pastabos \\
+        \hline
+        Acetonas-d$_6$ & tirpsta & tirpsta & \TODO{} \\
+        \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+        \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{\texorpdfstring{$^1$H spektrų priskyrimas ir D$_2$O mainai}{1H spektru priskyrimas ir D2O mainai}}
+
+\TODO{Pav.: Fmoc-Tyr-OH ir Ac-Tyr-OEt $^1$H spektrai acetone-d$_6$ prieš ir po D$_2$O pridėjimo.}
+
+\ref{tab:poslinkiai} lentelėje pateikti signalų priskyrimai. Pridėjus D$_2$O, \TODO{kurie} signalai sumažėjo arba išnyko, todėl jie priskirti labiliesiems protonams, o bendra $-$OH/H$_2$O linija pasislinko nuo \TODO{} iki \TODO{}~ppm. \TODO{ar fenolio OH matomas atskirai, ar susilieja su vandeniu -- tai rodo lėtus ar greitus mainus; ar NH išnyksta lėčiau nei OH?}
+
+\begin{table}[h!]
+    \centering
+    \caption{Tirozino darinių $^1$H cheminiai poslinkiai acetone-d$_6$ ($\delta$, ppm). Labilieji protonai pažymėti *. \TODO{užpildyti}}
+    \label{tab:poslinkiai}
+    \begin{tabular}{lcc}
+        \hline
+        Grupė & Fmoc-Tyr-OH & Ac-Tyr-OEt \\
+        \hline
+        Aromatiniai CH (2,6) & \TODO{} & \TODO{} \\
+        Aromatiniai CH (3,5) & \TODO{} & \TODO{} \\
+        $\alpha$-CH & \TODO{} & \TODO{} \\
+        $\beta$-CH$_2$ & \TODO{} & \TODO{} \\
+        Fenolio OH* & \TODO{} & \TODO{} \\
+        NH* & \TODO{} & \TODO{} \\
+        COOH* & \TODO{} & -- \\
+        Fmoc CH, CH$_2$, aromatiniai & \TODO{} & -- \\
+        OCH$_2$, CH$_3$ (etilo) & -- & \TODO{} \\
+        CH$_3$ (acetilo) & -- & \TODO{} \\
+        H$_2$O / HDO & \TODO{} & \TODO{} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Vandens kiekis ir jo šalinimas}
+
+\TODO{Lentelė arba grafikas: vandens linijos padėtis, integralas (lyginant su tikslinės molekulės CH signalu) ir plotis po kiekvieno sausinimo bandymo.} Pagal (\ref{eq:davg}) lygtį vandens labiliųjų protonų dalis bandinyje įvertinta \TODO{}~\%, t.~y. apie \TODO{}~mM H$_2$O. \TODO{Kurie sausinimo būdai padėjo, kurie ne, ir kodėl (pvz. vanduo grįžta iš oro, kietosios medžiagos higroskopiškos)}.
+
+\subsection{PHIP-X eksperimentai}
+
+\TODO{Pav.: hiperpoliarizuotas ir terminis spektras.} \TODO{Ar matomi pernešimo agento (alilo alkoholio) PASADENA / ALTADENA signalai ir koks jų sustiprinimas? Ar sustiprintas bendras OH/H$_2$O signalas? Ar sustiprintas kuris nors tikslinės molekulės signalas?} Tikslinės molekulės signalo sustiprinimas \TODO{nepastebėtas / $\varepsilon \approx$}.
+
+
+\section{Aptarimas}
+
+PHIP-X yra daugiaetapis procesas (žr. \ref{sec:phipx} skyrių), todėl tikslinės molekulės sustiprinimo nebuvimas gali būti nulemtas bet kurio etapo. Toliau gauti duomenys aptariami etapų eilės tvarka.
+
+\textit{A etapas -- hidrinimas.} \TODO{Jei alilo alkoholio PHIP signalai matomi: hidrinimas ir katalizatorius veikia, problema slypi vėlesniuose etapuose. Jei nematomi: pH$_2$ kokybė, H$_2$ tirpumas, katalizatoriaus aktyvumas.} Reikia atkreipti dėmesį, kad Fmoc-Tyr-OH karboksirūgšties ir fenolio grupės, taip pat vanduo, gali sąveikauti su rodžio katalizatoriumi ir lėtinti hidrinimą \TODO{patikrinti: ar hidrinimas su tikslinėmis molekulėmis ir be jų skiriasi?}.
+
+\textit{B ir C etapai -- poliarizacijos pernaša ir mainai.} Esant greitiems mainams, pernešimo agento, tikslinės molekulės ir vandens labilieji protonai sudaro vieną rinkinį, kuriame poliarizacija pasiskirsto pagal (\ref{eq:dilution}) lygtį. Įvertinus išmatuotą vandens kiekį (\TODO{}~mM), vandeniui tenka \TODO{}~\% visų labiliųjų protonų, todėl tikslinei molekulei tenkanti poliarizacijos dalis sumažėja \TODO{} kartų. Be to, mainų sparta \TODO{įvertinta $k_{\text{ex}} \approx$ s$^{-1}$} \TODO{didesnė / mažesnė} už optimalią (apie 200~s$^{-1}$ \cite{Them2024}), o vanduo paprastai greitina labiliųjų protonų relaksaciją, todėl poliarizacija gali išrelaksuoti nespėjusi pasiekti tikslinės molekulės. Fmoc-Tyr-OH turi tris labiliuosius protonus, o Ac-Tyr-OEt -- du, todėl \TODO{palyginti abiejų junginių rezultatus}.
+
+\textit{D etapas -- detekcija.} Jei labilieji protonai yra greitųjų mainų režime, tikslinės molekulės $-$OH signalas sutampa su bendra $-$OH/H$_2$O linija, todėl jo sustiprinimo $^1$H spektre atskirti neįmanoma. Tikslinės molekulės poliarizacija turi būti perduota nekeičiamiems branduoliams -- aromatiniams protonams arba $^{13}$C -- ir stebima juose. Tačiau fenolio OH protono J-sąveika su žiedo branduoliais yra silpna (keli Hz), todėl pernaša lėta ir konkuruoja su mainais bei relaksacija; Them ir kt. tiesioginė pernaša iš labiliojo protono ($J \approx 3$~Hz) buvo daug mažiau efektyvi nei iš stipriai susieto protono \cite{Them2024}. \TODO{Kokia detekcija naudota šiame darbe ir ar ji galėjo aptikti tikslinės molekulės poliarizaciją?}
+
+\textit{Tolesni žingsniai.} Siekiant atskirti, ar problema yra eksperimento sistemoje, ar tiriamose molekulėse, tikslinga atlikti teigiamą kontrolinį eksperimentą su literatūroje aprašyta sistema (pvz., metanoliu ar pieno rūgštimi \cite{Them2024}) tomis pačiomis sąlygomis. Taip pat reikėtų tiesiogiai išmatuoti labiliųjų protonų mainų spartą (pvz. EXSY arba sotinimo pernašos eksperimentais), jų $T_1$ ir sistemingai keisti vandens kiekį, komponentų koncentracijų santykį bei tirpiklio sudėtį (pvz., pridedant DMSO-d$_6$, kuris lėtina labiliųjų protonų relaksaciją \cite{Them2024}).
+
+
+\section*{Išvados}
+\addcontentsline{toc}{section}{Išvados}
+
+\begin{enumerate}
+    \item Iš išbandytų tirpiklių Fmoc-Tyr-OH ir Ac-Tyr-OEt pakankamai tirpsta acetone-d$_6$, kuris tinka PHIP-X eksperimentams \TODO{patikslinti}.
+    \item Atliekant PHIP-X eksperimentus, tikslinių molekulių signalo sustiprinimas \TODO{nepastebėtas / buvo $\varepsilon \approx$}, nors pernešimo agentas \TODO{buvo / nebuvo} hiperpoliarizuotas.
+    \item D$_2$O mainų eksperimentais identifikuoti labiliųjų protonų signalai; \TODO{fenolio OH yra greitųjų / lėtųjų mainų su vandeniu režime}.
+    \item Acetone-d$_6$ esantis vanduo (apie \TODO{}~mM) sudaro didelę labiliųjų protonų rinkinio dalį ir praskiedžia poliarizaciją; \TODO{išbandyti sausinimo būdai jo kiekio reikšmingai nesumažino}.
+    \item Labiausiai tikėtina PHIP-X nesėkmės priežastis -- \TODO{vandens sukeltas poliarizacijos praskiedimas / netinkama mainų sparta / detekcijos būdas}; tolesniam darbui siūloma \TODO{kontrolinis eksperimentas, mainų spartos ir $T_1$ matavimai, tirpiklio optimizavimas}.
+\end{enumerate}
+
+
+\newpage
+\renewcommand{\refname}{Literatūra}
+\phantomsection
+\addcontentsline{toc}{section}{Literatūra}
+\bibliography{citatos}
+
+% \subsection*{Priedai}
+% \addcontentsline{toc}{subsection}{Priedai}
+
+\end{document}
